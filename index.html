@@ -9,17 +9,23 @@
     <meta name="apple-mobile-web-app-title" content="Kashmir" />
     <link rel="apple-touch-icon" href="./icons/icon-180.png" />
     <link rel="manifest" href="./app.json" />
+    <meta name="theme-color" content="#08090b" />
     <title>Kashmir adventure</title>
     <meta name="claude:search" content="Early build of an original open-world 3D browser game in a Himalayan valley. Walk, ride a horse or drive a car between villages, rivers and saffron fields, and change the season, weather and time of day. Played with the screen sideways." />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 13L6 4l3 5 2-3 4 7z' fill='%23e0a13a'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-C1KeOPQk.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BxAE5s3o.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 13L6 4l3 5 2-3 4 7z' fill='%23f4a72c'/%3E%3C/svg%3E" />
+    <link rel="preload" href="./fonts/title.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="./assets/index-YwRNqPEL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DcJzW25J.css">
   </head>
   <body>
     <canvas id="view"></canvas>
     <div id="labels"></div>
     <div id="ui"></div>
-    <div id="loading"><p>Loading the valley</p><progress id="bar" max="1" value="0"></progress><small id="tip"></small></div>
+    <div id="loading">
+      <div class="art"><img src="./art/1.webp" alt="" fetchpriority="high" /><img src="./art/2.webp" alt="" /><img src="./art/3.webp" alt="" /><img src="./art/4.webp" alt="" /></div>
+      <div class="logo"><b>Kashmir</b><span lang="ks" dir="rtl">کٔشِیر</span></div>
+      <div class="foot"><p id="tip" style="margin: 0"></p><span id="step">Starting</span><progress id="bar" max="1" value="0"></progress></div>
+    </div>
     <div id="turn" role="alert"><div class="phone"></div><p>Turn your phone sideways to play</p><small>If the screen does not turn, switch off the rotation lock of your phone.</small></div>
   </body>
 </html>
