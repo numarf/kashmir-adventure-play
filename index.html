@@ -13,6 +13,18 @@
     <title>Kashmir adventure</title>
     <meta name="claude:search" content="Early build of an original open-world 3D browser game in a Himalayan valley. Walk, ride a horse or drive a car between villages, rivers and saffron fields, and change the season, weather and time of day. Played with the screen sideways." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 13L6 4l3 5 2-3 4 7z' fill='%23f4a72c'/%3E%3C/svg%3E" />
+    <style>*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}input,textarea{-webkit-user-select:text;user-select:text}html,body{overscroll-behavior:none}</style>
+    <script>
+      // The same once more by hand, because an iPhone does not always obey the style above. This runs in the page around the game and in the game.
+      (function () {
+        var words = function (e) { var t = e.target && e.target.nodeType === 3 ? e.target.parentNode : e.target; return !!(t && t.closest && t.closest('#report-box pre, input, textarea')); }; // the only places where text may be selected
+        var stop = function (e) { if (!words(e)) e.preventDefault(); };
+        ['selectstart', 'contextmenu', 'dragstart'].forEach(function (n) { document.addEventListener(n, stop); }); // marking text, the menu of a long press, dragging a picture
+        ['gesturestart', 'gesturechange', 'dblclick'].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); }); // zooming with two fingers or a double tap
+        document.addEventListener('touchstart', function (e) { var t = e.target; if (e.cancelable && t && t.closest && (t === document.documentElement || t === document.body || (t.tagName === 'CANVAS' && !t.closest('#chart')) || t.closest('#pad'))) e.preventDefault(); }, { passive: false }); // the picture and the round buttons listen to the fingers themselves, so the phone need not guess what many quick taps mean
+        document.addEventListener('touchmove', function (e) { if (e.cancelable && e.touches.length > 1) e.preventDefault(); }, { passive: false }); // no pinching of the page; the map reads two fingers itself
+      })();
+    </script>
     <script>
       // Phones and tablets: the game is always sideways, also when the phone is held upright or its rotation is locked. This page then only holds a frame, and the game runs in it.
       // An upright phone shows the frame turned by a quarter. Inside it everything is as on a phone held sideways: sizes, touches, menus.
